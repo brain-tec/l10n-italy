@@ -5,7 +5,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "ITA - Fattura elettronica - Ricezione",
-    "version": "12.0.3.1.10",
+    "version": "12.0.3.1.11",
     "category": "Localization/Italy",
     'summary': 'Modulo personalizzato dissuaso in favore di modulo OCA',
     "author": ("Agile Business Group,Innoviu,Odoo Community Association (OCA)"

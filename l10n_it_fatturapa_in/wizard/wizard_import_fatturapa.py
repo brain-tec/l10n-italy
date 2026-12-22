@@ -190,15 +190,68 @@ class WizardImportFatturapa(models.TransientModel):
                 % (DatiAnagrafici.Anagrafica.Cognome, partner.lastname)
             )
 
-    def _get_partner_domains_by_vat_fc(self, vat, fc):
-        """Return domains for searching partner using VAT and FC.
+    def _get_partner_name(self, DatiAnagrafici):
+        """Return the partner name of node DatiAnagrafici.
 
-        Search by VAT first, then by FC.
+        Denominazione for a company, "Cognome Nome" for a person.
+        """
+        Anagrafica = DatiAnagrafici.Anagrafica
+        if not Anagrafica:
+            return False
+        if Anagrafica.Denominazione:
+            return Anagrafica.Denominazione.strip() or False
+        return (
+            " ".join(x.strip() for x in (Anagrafica.Cognome, Anagrafica.Nome) if x)
+            or False
+        )
+
+    def _get_partner_search_keys(self, vat, fc, name, is_company):
+        """Return the partner search keys, the most specific first.
+
+        Same keys of Odoo 10 l10n_it_einvoice_in: the search is restricted to
+        main contacts of the same kind (company or person) of the e-bill partner,
+        so a person or a child contact carrying the VAT number of a company does
+        not hide (or duplicate) that company.
+        A partner with another fiscal code is another subject (i.e. a member of
+        the same VAT group), so it is never found by VAT.
+        """
+        vat_domain = [('sanitized_vat', '=', vat)]
+        fc_domain = [('fiscalcode', '=', fc)]
+        keys = []
+        if vat and fc:
+            keys.append(vat_domain + fc_domain)
+            vat_domain = vat_domain + [('fiscalcode', 'in', [fc, False])]
+        if vat and name:
+            keys.append(vat_domain + [('name', '=', name)])
+        if name:
+            like_domain = [('name', 'ilike', re.sub(r'[ .]+', '%', name))]
+            if fc:
+                keys.append(fc_domain + like_domain)
+            if vat:
+                keys.append(vat_domain + like_domain)
+        if vat:
+            keys.append(vat_domain)
+        if fc:
+            keys.append(fc_domain)
+        if name:
+            keys.append([('name', '=', name), ('sanitized_vat', '=', False)])
+        base_domain = [('type', '=', 'contact'), ('is_company', '=', is_company)]
+        return [expression.AND([base_domain, key]) for key in keys]
+
+    def _get_partner_domains_by_vat_fc(self, vat, fc, name=None, is_company=None):
+        """Return domains for searching partner using VAT, FC and name.
+
+        Domains are tried in order, the first one finding partners wins.
+        When `is_company` is known, the search keys of Odoo 10
+        l10n_it_einvoice_in come first (see `_get_partner_search_keys`);
+        then search by VAT, then by FC, without restrictions.
         Security rule `res.partner company` is used if it is enabled.
         """
         vat_domain = [('sanitized_vat', '=', vat)]
         fc_domain = [('fiscalcode', '=', fc)]
         domains = list()
+        if is_company is not None:
+            domains += self._get_partner_search_keys(vat, fc, name, is_company)
         if vat and fc:
             # The partner must match exactly (both VAT and FC)
             domains.append(expression.AND([vat_domain, fc_domain]))
@@ -235,48 +288,62 @@ class WizardImportFatturapa(models.TransientModel):
                 ])
         return domains
 
-    def _search_partner_by_vat_fc(self, vat, fc):
-        """Search partner using VAT and FC."""
-        domains = self._get_partner_domains_by_vat_fc(vat, fc)
+    @staticmethod
+    def _has_parent_with_other_vat(partner):
+        """True if `partner` is a child contact with a VAT other than its parent"""
+        return bool(
+            partner.parent_id
+            and partner.sanitized_vat
+            and partner.parent_id.sanitized_vat
+            and partner.sanitized_vat != partner.parent_id.sanitized_vat
+        )
+
+    def _search_partner_by_vat_fc(self, vat, fc, name=None, is_company=None):
+        """Search partner using VAT, FC and name."""
+        domains = self._get_partner_domains_by_vat_fc(
+            vat, fc, name=name, is_company=is_company
+        )
         partner_model = self.env['res.partner']
+        partners = partner_model.browse()
         for domain in domains:
-            partners = partner_model.search(domain)
+            partners = partner_model.search(domain, order='id').filtered(
+                lambda p: not self._has_parent_with_other_vat(p)
+            )
             if partners:
                 break
-        else:
-            partners = partner_model.browse()
         return partners
 
-    def _get_commercial_partner(self, partners):
-        """Get the common commercial partner from `partners`."""
-        if len(partners) > 1:
-            # Ensure that all found partners have the same commercial partner
-            commercial_partner = self.env['res.partner'].browse()
-            for partner in partners:
-                partner_commercial_partner = partner.commercial_partner_id
-                if (
-                    commercial_partner and
-                    partner_commercial_partner != commercial_partner
-                ):
-                    same_vat_cf_partners = partner_commercial_partner \
-                        | commercial_partner
-                    raise PartnerDuplicatedException(
-                        _("Two distinct partners {partners} with "
-                          "VAT number {vat} or Fiscal Code {cf} already "
-                          "present in db.")
-                        .format(
-                            partners=', '.join(
-                                same_vat_cf_partners.mapped('display_name')
-                            ),
-                            vat=partner.vat,
-                            cf=partner.fiscalcode,
-                        )
-                    )
-                commercial_partner = partner_commercial_partner
-        elif len(partners) == 1:
-            commercial_partner = first(partners).commercial_partner_id
-        else:
-            commercial_partner = self.env['res.partner'].browse()
+    def _get_commercial_partner(self, partners, supplier=True):
+        """Get the commercial partner from `partners`.
+
+        When `partners` belong to distinct commercial partners (duplicated
+        partners), like Odoo 10 l10n_it_einvoice_in, the e-bill is not stopped:
+        the first (oldest) one which is a supplier (or a customer when
+        `supplier` is False) is used and an inconsistency is logged.
+        """
+        commercial_partners = partners.mapped('commercial_partner_id')
+        if len(commercial_partners) <= 1:
+            return commercial_partners
+        commercial_partner = first(
+            commercial_partners.filtered(
+                lambda p: p.supplier if supplier else p.customer
+            )
+            or commercial_partners
+        )
+        message = _(
+            "Distinct partners {partners} with VAT number {vat} or Fiscal Code "
+            "{cf} are present in db: {partner} is used."
+        ).format(
+            partners=', '.join(
+                '%s [#%d]' % (p.display_name, p.id) for p in commercial_partners
+            ),
+            vat=commercial_partner.vat or '',
+            cf=commercial_partner.fiscalcode or '',
+            partner='%s [#%d]'
+            % (commercial_partner.display_name, commercial_partner.id),
+        )
+        _logger.warning(message)
+        self.log_inconsistency(message)
         return commercial_partner
 
     def _extract_vat(self, DatiAnagrafici):
@@ -379,9 +446,21 @@ class WizardImportFatturapa(models.TransientModel):
             return False
         cf = DatiAnagrafici.CodiceFiscale or False
         vat = self._extract_vat(DatiAnagrafici)
+        is_company = (
+            bool(DatiAnagrafici.Anagrafica.Denominazione)
+            if DatiAnagrafici.Anagrafica
+            else None
+        )
         try:
-            partners = self._search_partner_by_vat_fc(vat, cf)
-            commercial_partner = self._get_commercial_partner(partners)
+            partners = self._search_partner_by_vat_fc(
+                vat,
+                cf,
+                name=self._get_partner_name(DatiAnagrafici),
+                is_company=is_company,
+            )
+            commercial_partner = self._get_commercial_partner(
+                partners, supplier=supplier
+            )
         except PartnerDuplicatedException as duplicated_exception:
             if raise_if_duplicated:
                 raise duplicated_exception
@@ -1527,14 +1606,17 @@ class WizardImportFatturapa(models.TransientModel):
                     wt_founds.append(wt)
                     break
             else:
-                raise UserError(_(
-                    "No withholding tax found with "
-                    "document payment reason %s, rate %s and type %s.")
+                raise UserError(
+                    _(
+                        "No withholding tax found with "
+                        "document payment reason %s, rate %s and type %s."
+                    )
                     % (
                         Withholding.CausalePagamento,
                         Withholding.AliquotaRitenuta,
-                        WT_CODES_MAPPING[Withholding.TipoRitenuta]
-                    ))
+                        WT_CODES_MAPPING[Withholding.TipoRitenuta],
+                    )
+                )
             invoice_data['ftpa_withholding_ids'].append((
                 0, 0, {
                     'name': Withholding.TipoRitenuta,
