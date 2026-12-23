@@ -947,22 +947,38 @@ class TestFatturaPAXMLValidation(FatturapaCommon):
         for model in to_unlink:
             model.unlink()
 
+    def _import_vatg1_partner(self):
+        res = self.run_wizard('VATG1', 'IT03309970733_VATG1.xml')
+        invoice = self.env[res.get('res_model')].search(res.get('domain'))
+        return invoice
+
+    def _unlink_vatg1_invoice(self, invoice):
+        # Tests share one transaction: let next tests import VATG1 again
+        attachment = invoice.fatturapa_attachment_in_id
+        invoice.unlink()
+        attachment.unlink()
+
     def test_55_duplicated_partner(self):
         """If there are multiple partners with the same VAT
         and we try to import an Electronic Invoice for that VAT,
-        an exception is raised."""
-        # Arrange: There are two partners with the same VAT
+        the supplier one is used and an inconsistency is logged."""
+        # Arrange: There are two partners with the same VAT,
+        # only the second one is a supplier
         common_vat = 'IT03309970733'
-        partners = self.env['res.partner'].create([
-            {
-                'name': "Test partner1",
-                'vat': common_vat,
-            },
-            {
-                'name': "Test partner2",
-                'vat': common_vat,
-            },
-        ])
+        partners = self.env['res.partner'].create(
+            [
+                {
+                    'name': "Test partner1",
+                    'vat': common_vat,
+                    'supplier': False,
+                },
+                {
+                    'name': "Test partner2",
+                    'vat': common_vat,
+                    'supplier': True,
+                },
+            ]
+        )
 
         # Update any conflicting partner from other tests
         existing_partners = self.env['res.partner'].search(
@@ -971,18 +987,67 @@ class TestFatturaPAXMLValidation(FatturapaCommon):
                 ('id', 'not in', partners.ids),
             ],
         )
-        existing_partners.update({
-            'vat': 'IT12345670017',
-        })
+        existing_partners.update(
+            {
+                'vat': 'IT12345670017',
+            }
+        )
 
-        # Assert: The import wizard can't choose between the two created partners
-        with self.assertRaises(UserError) as ue:
-            self.run_wizard('VATG1', 'IT03309970733_VATG1.xml')
-        exc_message = ue.exception.args[0]
-        self.assertIn("Two distinct partners", exc_message)
-        self.assertIn("VAT number", exc_message)
+        # Act: Import the XML
+        invoice = self._import_vatg1_partner()
+
+        # Assert: The supplier partner is used, the duplicates are reported
+        self.assertEqual(invoice.partner_id, partners[1])
+        self.assertIn("Distinct partners", invoice.inconsistencies)
+        self.assertIn("VAT number", invoice.inconsistencies)
         for partner in partners:
-            self.assertIn(partner.name, exc_message)
+            self.assertIn(partner.name, invoice.inconsistencies)
+        self._unlink_vatg1_invoice(invoice)
+
+    def test_55b_person_with_company_vat(self):
+        """A person and a child contact having the VAT number of a company
+        do not prevent to find the company."""
+        common_vat = 'IT03309970733'
+        existing_partners = self.env['res.partner'].search(
+            [('sanitized_vat', '=', common_vat)],
+        )
+        existing_partners.update(
+            {
+                'vat': 'IT12345670017',
+            }
+        )
+        company = self.env['res.partner'].create(
+            {
+                'name': "SOCIETA' ALPHA BETA SRL",
+                'vat': common_vat,
+                'fiscalcode': 'MRORSS90E25B111T',
+                'is_company': True,
+                'supplier': True,
+            }
+        )
+        self.env['res.partner'].create(
+            [
+                {
+                    'name': "Test person",
+                    'vat': common_vat,
+                    'fiscalcode': 'MRORSS90E25B111T',
+                    'is_company': False,
+                },
+                {
+                    'name': "Test contact",
+                    'parent_id': company.id,
+                    'vat': common_vat,
+                    'fiscalcode': 'MRORSS90E25B111T',
+                    'is_company': False,
+                },
+            ]
+        )
+
+        invoice = self._import_vatg1_partner()
+
+        self.assertEqual(invoice.partner_id, company)
+        self.assertNotIn("Distinct partners", invoice.inconsistencies or '')
+        self._unlink_vatg1_invoice(invoice)
 
     def test_56_xml_import_vat_group(self):
         """Importing bills from VAT groups creates different suppliers."""

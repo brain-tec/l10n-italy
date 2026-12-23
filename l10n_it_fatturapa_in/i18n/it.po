@@ -1382,6 +1382,16 @@ msgstr ""
 "della fattura elettronica ({e_bill_amount_total})"
 
 #. module: l10n_it_fatturapa_in
+#: code:addons/l10n_it_fatturapa_in/wizard/wizard_import_fatturapa.py:336
+#, python-format
+msgid ""
+"Distinct partners {partners} with VAT number {vat} or Fiscal Code {cf} are "
+"present in db: {partner} is used."
+msgstr ""
+"Nel database sono presenti partner distinti {partners} con partita IVA {vat} "
+"o codice fiscale {cf}: viene usato {partner}."
+
+#. module: l10n_it_fatturapa_in
 #: code:addons/l10n_it_fatturapa_in/wizard/wizard_import_fatturapa.py:264
 #, python-format
 msgid ""
