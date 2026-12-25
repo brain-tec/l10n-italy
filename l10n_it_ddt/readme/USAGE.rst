@@ -6,7 +6,7 @@ You can also directly create a DDT using
 
 ☰ Inventory > Operations > DDT
 
-menu and add existing delivery orders to it, in the [`transfers`] tab.
+menu and add existing delivery orders to it, in the [``transfers``] tab.
 
 When you work with delivery orders, you can create a DDT selecting 1 or more
 pickings and launching the action [DDT from pickings].

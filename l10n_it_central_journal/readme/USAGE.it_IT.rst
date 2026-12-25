@@ -10,6 +10,6 @@ Impostare i parametri di stampa.
 * Impaginazione - Riga iniziale: primo numero di riga di stampa,successivo all'ultima del precedente giornale (obbligo fiscale)
 * Impaginazione - Anno nel piede: anno fiscale da riportare nel piede del giornale (obbligo fiscale)
 
-Per stampare fare click sul bottone [Stampa] o [Stampa definitiva].
+Per stampare fare click sul bottone [`Stampa`] o [`Stampa definitiva`].
 La stampa definitiva non può essere ripetuta e aggiorna i dati fiscali
 nell'intervallo date selezionato.

@@ -5,7 +5,7 @@ Per creare un DDT direttamente da consegna:
 
 ☰ Inventario > Operazioni > DDT
 
-e aggiungendo degli ordini di consegna esistenti al DDT, nel tab [`trasferimenti`].
+e aggiungendo degli ordini di consegna esistenti al DDT, nel tab [``trasferimenti``].
 
 Dagli ordini di consegna, si può creare un DDT selezionando
 1 o più ordini di consegna ed eseguendo l'azione [DDT da Picking].

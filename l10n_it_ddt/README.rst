@@ -1,5 +1,5 @@
 ==========================
-|icon| DDT/DdT 10.0.1.8.32
+|icon| DDT/DdT 10.0.1.8.33
 ==========================
 
 **Delivery Document Type**
@@ -60,7 +60,7 @@ You can also directly create a DDT using
 
 ☰ Inventory > Operations > DDT
 
-menu and add existing delivery orders to it, in the [`transfers`] tab.
+menu and add existing delivery orders to it, in the [``transfers``] tab.
 
 When you work with delivery orders, you can create a DDT selecting 1 or more
 pickings and launching the action [DDT from pickings].
@@ -172,6 +172,12 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.8.33 (2026-09-01)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [FIX] Delivery cost policy default never applied / Politica costo consegna: default mai applicato
+* [FIX] Dependencies version check not enabled / Controllo versione dipendenze non attivo
+
 10.0.1.8.32 (2026-07-31)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -222,7 +228,7 @@ Authors | Autori
 * `Apulia Software s.r.l. <https://www.apuliasoftware.it>`__
 * `Open Force <https://www.openforce.it>`__
 * `Dinamiche Aziendali <https://www.dinamicheaziendali.it>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -265,7 +271,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-07-31
+Last Update / Ultimo aggiornamento: 2026-11-22
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status
