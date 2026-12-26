@@ -3,7 +3,7 @@
 # Copyright 2018-2024 SHS-AV s.r.l. <https://www.zeroincombenze.it/>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class AccountTax(models.Model):
@@ -23,6 +23,63 @@ class AccountTax(models.Model):
         "parent_tax",
         string="Parent Taxes",
     )
+
+    @api.multi
+    def copy_data(self, default=None):
+        """Assign a free name to the duplicated tax: core copy() always sets the name
+        "X (Copy)", which violates the unique constraint from the second copy onwards.
+        """
+        default = dict(default or {})
+        if default.get("name"):
+            default["name"] = self._get_free_copy_name(
+                default["name"],
+                default.get("company_id", self.company_id.id),
+                default.get("type_tax_use", self.type_tax_use),
+            )
+        return super(AccountTax, self).copy_data(default)
+
+    @api.model
+    def _get_free_copy_name(self, name, company_id, type_tax_use):
+        """Return name or, if already used, "X (Copy 2)", "X (Copy 3)" and so on.
+        Names are matched like the SQL constraint does: untranslated value, archived
+        taxes included.
+        """
+        taxes = self.sudo().with_context(lang=None, active_test=False)
+        mask = "%s %d)" if name.endswith(")") else "%s (%d)"
+        base = name[:-1] if name.endswith(")") else name
+        free_name = name
+        number = 1
+        while taxes.search_count(
+            [
+                ("name", "=", free_name),
+                ("company_id", "=", company_id),
+                ("type_tax_use", "=", type_tax_use),
+            ]
+        ):
+            number += 1
+            free_name = mask % (base, number)
+        return free_name
+
+    @api.multi
+    def copy_translations(self, new):
+        """Odoo 10.0 core writes the source name of the original tax on the new one,
+        when the tax is translated in the user language: this violates the unique
+        constraint. Like Odoo 11.0 does, restore the source value only for the fields
+        not changed by copy().
+        """
+        super(AccountTax, self.with_context(lang=None)).copy_translations(new)
+        if not self.env.lang:
+            return
+        old_wo_lang = self.with_context(lang=None)
+        new_wo_lang = new.with_context(lang=None)
+        for name, field in self._fields.items():
+            if not (field.copy and field.store and field.translate is True):
+                continue
+            new_value = new_wo_lang[name]
+            if new_value == self[name]:
+                new_wo_lang[name] = old_wo_lang[name]
+            else:
+                new.with_context(lang=self.env.lang)[name] = new_value
 
     def is_rc(self, nature=None):
         nature = (
