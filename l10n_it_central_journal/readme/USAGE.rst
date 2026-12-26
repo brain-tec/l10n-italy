@@ -10,5 +10,5 @@ Set value to print.
 * Layout - Start Row: 1st row number, next to previous journal last line (fiscal requirement)
 * Layout - Year for footer: fiscal year to print in journal footer (fiscal requirement)
 
-To print, click on button [Print] or [Final print].
+To print, click on button [`Print`] or [`Final print`].
 Final Print cannot be repeated and set layout values on data range
