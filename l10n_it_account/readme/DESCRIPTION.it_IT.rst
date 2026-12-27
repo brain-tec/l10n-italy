@@ -11,3 +11,6 @@ pagare differisce dal totale fattura; i casi più comuni sono:
 
 Il campi ``amount_net_pay`` è visibile solo se diverso dal totale fattura.
 Il modulo può essere usato sia per i documenti passivi che attivi.
+
+Un'imposta può essere duplicata più volte: ogni copia riceve un nome libero, come
+*X (Copia)*, *X (Copia 2)* e così via.

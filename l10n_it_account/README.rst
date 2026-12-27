@@ -1,5 +1,5 @@
 =========================================================================
-|icon| Italian Localization - Account/Localizzazione italiana 10.0.1.2.14
+|icon| Italian Localization - Account/Localizzazione italiana 10.0.1.2.15
 =========================================================================
 
 **Base account for Italian Localizzation**
@@ -28,6 +28,9 @@ different; the most common cases are:
 The field ``amount_net_pay`` is visible just if it is different from Total Invoice
 Amount.
 
+A tax can be duplicated many times: every copy gets a free name, like *X (Copy)*,
+*X (Copy 2)* and so on.
+
 
 |it| Modulo tecnico che fornisce alcune strutture utilizzabili da altri moduli
 come *l10n_it_vat_registries* e *account_vat_period_end_statement*
@@ -42,6 +45,9 @@ pagare differisce dal totale fattura; i casi più comuni sono:
 
 Il campi ``amount_net_pay`` è visibile solo se diverso dal totale fattura.
 Il modulo può essere usato sia per i documenti passivi che attivi.
+
+Un'imposta può essere duplicata più volte: ogni copia riceve un nome libero, come
+*X (Copia)*, *X (Copia 2)* e così via.
 
 
 |thumbnail|
@@ -144,23 +150,17 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.2.15 (2026-12-26)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 81% (130: 25+105) [0 TestPoints] - quality rating 46 (target 100)
+* [FIX] Duplicate tax: no more "Tax names must be unique" error / Duplicazione imposta: eliminato errore "Il nome dell'imposta deve essere unico"
+
 10.0.1.2.14 (2024-12-30)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 * [IMP] Function to print central journal with orientation / Funzioni stampa libro giornale con orientamento
 * [QUA] Test coverage 77% (99: 23+76) [0 TestPoints] - quality rating 47 (target 100)
-
-10.0.1.2.13 (2024-06-27)
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Function get_receivable_line_ids from l10n_it_split_payments and l10n_it_reverse_charge
-* [QUA] Test coverage 77% (99: 23+76) [0 TestPoints] - quality rating 47 (target 100)
-
-10.0.1.2.12 (2024-06-10)
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Field amount_net_pay displayed on invoice form / Netto a pagare visualizzato in fattura
-* [QUA] Test coverage 81% (93: 18+75) [0 TestPoints] - quality rating 49 (target 100)
 
 
 
@@ -180,7 +180,7 @@ Authors | Autori
 * `Abstract <https://www.abstract.it>`__
 * `Agile Business Group sagl <https://www.agilebg.com>`__
 * `LinkIt Spa <http://http://www.linkgroup.it>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -218,7 +218,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-03-07
+Last Update / Ultimo aggiornamento: 2026-12-26
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status

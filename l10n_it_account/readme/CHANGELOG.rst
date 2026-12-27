@@ -1,3 +1,9 @@
+10.0.1.2.15 (2026-12-26)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 81% (130: 25+105) [0 TestPoints] - quality rating 46 (target 100)
+* [FIX] Duplicate tax: no more "Tax names must be unique" error / Duplicazione imposta: eliminato errore "Il nome dell'imposta deve essere unico"
+
 10.0.1.2.14 (2024-12-30)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 

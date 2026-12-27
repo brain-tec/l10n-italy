@@ -11,3 +11,6 @@ different; the most common cases are:
 
 The field ``amount_net_pay`` is visible just if it is different from Total Invoice
 Amount.
+
+A tax can be duplicated many times: every copy gets a free name, like *X (Copy)*,
+*X (Copy 2)* and so on.
