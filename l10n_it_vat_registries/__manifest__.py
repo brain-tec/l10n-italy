@@ -4,12 +4,12 @@
 # Copyright 2012 Domsense srl (<http://www.domsense.com>)
 # Copyright 2012-2018 Lorenzo Battistini - Agile Business Group
 # Copyright 2012-15 LinkIt Spa (<http://http://www.linkgroup.it>)
-# Copyright 2017-2022 SHS-AV s.r.l. <https://www.zeroincombenze.it>
+# Copyright 2017-26 Zeroincombenze srls <https://www.zeroincombenze.it>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
     "name": "ITA - Registri IVA",
-    "version": "10.0.1.3.2",
+    "version": "10.0.1.3.3",
     "category": "Localization/Italy",
     "author": "Agile Business Group, Odoo Community Association (OCA)" ", LinkIt Srl",
     "website": "https://github.com/OCA/l10n-italy",
@@ -25,6 +25,7 @@
         "account_accountant",
         "date_range",
     ],
+    "version_depends": ["l10n_it_ade>=10.0.0.3.11"],
     "data": [
         "security/ir.model.access.csv",
         "security/vat_registry_security.xml",
@@ -36,4 +37,5 @@
         "report/report_registro_iva.xml",
     ],
     "installable": True,
+    "pre_init_hook": "check_4_depending",
 }

@@ -4,7 +4,7 @@
 #
 {
     "name": "DDT",
-    "version": "10.0.1.8.33",
+    "version": "10.0.1.8.34",
     "category": "Localization/Italy",
     "summary": "Delivery Document Type",
     "author": ("Odoo Community Association (OCA) and other subjects,Abstract"
@@ -24,7 +24,10 @@
         "account_invoice_pricelist",
         "account_invoice_partner_carrier",
     ],
-    "version_depends": ["stock_picking_package_preparation_line>=10.0.1.0.5"],
+    "version_depends": [
+        "l10n_it_ade>=10.0.0.3.11",
+        "stock_picking_package_preparation_line>=10.0.1.0.5",
+    ],
     "data": [
         "security/ir.model.access.csv",
         "security/security.xml",

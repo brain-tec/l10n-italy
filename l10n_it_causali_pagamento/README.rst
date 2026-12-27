@@ -1,5 +1,5 @@
 ====================================================================================
-|icon| Italian Localization - Causali pagamento/l10n_it_causali_pagamento 10.0.2.0.0
+|icon| Italian Localization - Causali pagamento/l10n_it_causali_pagamento 10.0.2.0.1
 ====================================================================================
 
 **Aggiunge la tabella delle causali di pagamento da usare ad esempio nelle ritenute d'acconto**
@@ -120,6 +120,12 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.2.0.1 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 91% (23: 2+21) [0 TestPoints] - quality rating 52 (target 100)
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.2.0.0 (2022-06-16)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -142,7 +148,7 @@ Authors | Autori
 * Agile Business Group <False>
 * `Odoo Community Association (OCA) <https://odoo-community.org>`__
 * `Agile Business Group sagl <https://www.agilebg.com>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -178,7 +184,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2024-06-06
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

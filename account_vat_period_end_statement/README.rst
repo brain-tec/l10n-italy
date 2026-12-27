@@ -1,5 +1,5 @@
 =========================================================================
-|icon| ITA - Liquidazione IVA/account_vat_period_end_statement 10.0.1.5.4
+|icon| ITA - Liquidazione IVA/account_vat_period_end_statement 10.0.1.5.5
 =========================================================================
 
 **Versamento Iva periodica (mensile o trimestrale)**
@@ -266,20 +266,16 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.5.5 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [REF] Tax nature is OCA model account.tax.kind / Natura IVA nel modello OCA account.tax.kind
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.1.5.4 (2022-07-20)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 * [FIX] Journal entry creation error / Errore creazione movimento contabile
-
-10.0.1.5.3 (2022-07-04)
-~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Minor updates
-
-10.0.1.5.2 (2022-06-20)
-~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Tax nature renamed
 
 
 
@@ -300,7 +296,7 @@ Authors | Autori
 * `LinkIt Spa <http://http://www.linkgroup.it>`__
 * `Associazione Odoo Italia <https://www.odoo-italia.org>`__
 * `Agile Business Group sagl <https://www.agilebg.com>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -316,9 +312,9 @@ Contributors | Partecipanti
 * `Alessandro Camilli <camillialex@gmail.com>`__
 * `Simone Rubino <simone.rubino@agilebg.com>`__
 * `Giacomo Grasso <giacomo.grasso.82@gmail.com>`__
+* `LinkIt Spa <http://http://www.linkgroup.it>`__
 * `Gianmarco Conte <gconte@dinamicheaziendali.it>`__
 * `Antonio Maria Vigliotti <antoniomaria.vigliotti@gmail.com>`__
-* `LinkIt Spa <http://http://www.linkgroup.it>`__
 
 
 
@@ -346,7 +342,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2024-06-06
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status

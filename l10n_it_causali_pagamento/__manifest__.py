@@ -6,7 +6,7 @@
     "name": "Italian Localization - Causali pagamento",
     "summary": "Aggiunge la tabella delle causali di pagamento da usare ad esempio "
     "nelle ritenute d'acconto",
-    "version": "10.0.2.0.0",
+    "version": "10.0.2.0.1",
     "category": "Account",
     "author": "Agile Business Group," "Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-italy",
@@ -15,10 +15,12 @@
         "account",
         "l10n_it_ade",
     ],
+    "version_depends": ["l10n_it_ade>=10.0.0.3.11"],
     "data": [
         "security/ir.model.access.csv",
         "data/causali_pagamento_data.xml",
         "views/causali_pagamento_view.xml",
     ],
     "installable": True,
+    "pre_init_hook": "check_4_depending",
 }

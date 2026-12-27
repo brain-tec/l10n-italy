@@ -1,5 +1,5 @@
 =========================================================
-|icon| Reverse Charge Tax/IVA in reverse charge 10.0.1.14
+|icon| Reverse Charge Tax/IVA in reverse charge 10.0.1.15
 =========================================================
 
 **Manage Reverse Charge Tax for Italy**
@@ -177,6 +177,12 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.15 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 79% (382: 81+301) [36 TestPoints] - quality rating 53 (target 100)
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.1.14 (2026-10-10)
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -228,7 +234,7 @@ Authors | Autori
 
 * `Odoo Italia Network <https://www.odoo-italia.net>`__
 * `Odoo Community Association (OCA) <https://odoo-community.org>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -266,7 +272,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-10-10
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status

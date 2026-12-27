@@ -1,5 +1,5 @@
 ==========================
-|icon| DDT/DdT 10.0.1.8.33
+|icon| DDT/DdT 10.0.1.8.34
 ==========================
 
 **Delivery Document Type**
@@ -172,6 +172,12 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.8.34 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 70% (1380: 416+964) [280 TestPoints] - quality rating 61 (target 100)
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.1.8.33 (2026-09-01)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -271,7 +277,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-11-22
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

@@ -1,3 +1,10 @@
+10.0.1.2.16 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Menu for Italian localization, as OCA / Menu per la localizzazione italiana, come OCA
+* [QUA] Test coverage 80% (136: 27+109) [0 TestPoints] - quality rating 45 (target 100)
+* [IMP] Company function is_country_id_code_it(), as 12.0 / Funzione azienda is_country_id_code_it(), come 12.0
+
 10.0.1.2.15 (2026-12-26)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -1,6 +1,7 @@
 # generated from manifests external_dependencies
 asn1crypto
 codicefiscale
+openupgradelib
 os0
 past
 pkcs7

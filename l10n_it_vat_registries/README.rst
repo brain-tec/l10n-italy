@@ -1,5 +1,5 @@
 ===========================================================
-|icon| ITA - Registri IVA/l10n_it_vat_registries 10.0.1.3.2
+|icon| ITA - Registri IVA/l10n_it_vat_registries 10.0.1.3.3
 ===========================================================
 
 .. |icon| image:: https://raw.githubusercontent.com/zeroincombenze/l10n-italy/10.0/l10n_it_vat_registries/static/description/icon.png
@@ -131,15 +131,16 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.3.3 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 83% (201: 34+167) [0 TestPoints] - quality rating 47 (target 100)
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.1.3.2 (2022-04-26)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 * [IMP] Regression tests
-
-10.0.1.3.1 (2021-08-02)
-~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] User can set year in footer page / L'utente può impostare l'anno di stampa del piede
 
 
 
@@ -159,7 +160,7 @@ Authors | Autori
 * `Odoo Community Association (OCA) <https://odoo-community.org>`__
 * LinkIt Srl <False>
 * `Odoo Italia Network <https://www.odoo-italia.net>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -198,7 +199,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2024-06-06
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Mature-green.png
     :target: https://odoo-community.org/page/development-status

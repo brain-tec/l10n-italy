@@ -888,7 +888,7 @@ class StatementDebitAccountLineNature(models.Model):
     statement_id = fields.Many2one("account.vat.period.end.statement", "VAT statement")
     nature_code = fields.Char("Tax nature code")
     kind_id = fields.Many2one(
-        "italy.ade.tax.nature", "Tax nature", oldname="nature_id")
+        "account.tax.kind", "Tax nature", oldname="nature_id")
     amount = fields.Float("Amount", required=True, digits=dp.get_precision("Account"))
     base_amount = fields.Float("Base Amount", digits=dp.get_precision("Account"))
     vat_amount = fields.Float("Vat Amount", digits=dp.get_precision("Account"))
@@ -901,7 +901,7 @@ class StatementCreditAccountLineNature(models.Model):
     statement_id = fields.Many2one("account.vat.period.end.statement", "VAT statement")
     nature_code = fields.Char("Tax nature code")
     kind_id = fields.Many2one(
-        "italy.ade.tax.nature", "Tax nature", oldname="nature_id")
+        "account.tax.kind", "Tax nature", oldname="nature_id")
     amount = fields.Float("Amount", required=True, digits=dp.get_precision("Account"))
     base_amount = fields.Float("Base Amount", digits=dp.get_precision("Account"))
     vat_amount = fields.Float("Vat Amount", digits=dp.get_precision("Account"))
@@ -951,7 +951,7 @@ class StatementDebitAccountLine(models.Model):
     base_amount = fields.Float("Base Amount", digits=dp.get_precision("Account"))
     vat_amount = fields.Float("Vat Amount", digits=dp.get_precision("Account"))
     kind_id = fields.Many2one(
-        "italy.ade.tax.nature", "Tax nature", oldname="nature_id")
+        "account.tax.kind", "Tax nature", oldname="nature_id")
 
 
 class StatementCreditAccountLine(models.Model):
@@ -968,7 +968,7 @@ class StatementCreditAccountLine(models.Model):
     base_amount = fields.Float("Base Amount", digits=dp.get_precision("Account"))
     vat_amount = fields.Float("Vat Amount", digits=dp.get_precision("Account"))
     kind_id = fields.Many2one(
-        "italy.ade.tax.nature", "Tax nature", oldname="nature_id")
+        "account.tax.kind", "Tax nature", oldname="nature_id")
 
 
 class StatementGenericAccountLine(models.Model):
@@ -982,7 +982,7 @@ class StatementGenericAccountLine(models.Model):
     base_amount = fields.Float("Base Amount", digits=dp.get_precision("Account"))
     vat_amount = fields.Float("Vat Amount", digits=dp.get_precision("Account"))
     kind_id = fields.Many2one(
-        "italy.ade.tax.nature", "Tax nature", oldname="nature_id")
+        "account.tax.kind", "Tax nature", oldname="nature_id")
     name = fields.Char("Description")
 
 

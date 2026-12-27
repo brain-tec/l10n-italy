@@ -11,7 +11,7 @@
 {
     "name": "ITA - Liquidazione IVA",
     "summary": "Versamento Iva periodica (mensile o trimestrale) ",
-    "version": "10.0.1.5.4",
+    "version": "10.0.1.5.5",
     "category": "Localization/Italy",
     "license": "AGPL-3",
     "depends": [
@@ -24,6 +24,7 @@
         "l10n_it_fiscalcode",
         "report",
     ],
+    "version_depends": ["l10n_it_ade>=10.0.0.3.11"],
     "author": "Agile Business Group, Odoo Community Association (OCA)" ", LinkIt Spa",
     "website": "https://github.com/OCA/l10n-italy",
     "data": [
@@ -37,5 +38,6 @@
         "views/account_view.xml",
     ],
     "installable": True,
+    "pre_init_hook": "check_4_depending",
     "development_status": "Beta",
 }

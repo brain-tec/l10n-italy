@@ -1,5 +1,5 @@
 =========================================================================
-|icon| Italian Localization - Account/Localizzazione italiana 10.0.1.2.15
+|icon| Italian Localization - Account/Localizzazione italiana 10.0.1.2.16
 =========================================================================
 
 **Base account for Italian Localizzation**
@@ -150,17 +150,18 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.2.16 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Menu for Italian localization, as OCA / Menu per la localizzazione italiana, come OCA
+* [QUA] Test coverage 80% (136: 27+109) [0 TestPoints] - quality rating 45 (target 100)
+* [IMP] Company function is_country_id_code_it(), as 12.0 / Funzione azienda is_country_id_code_it(), come 12.0
+
 10.0.1.2.15 (2026-12-26)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 * [QUA] Test coverage 81% (130: 25+105) [0 TestPoints] - quality rating 46 (target 100)
 * [FIX] Duplicate tax: no more "Tax names must be unique" error / Duplicazione imposta: eliminato errore "Il nome dell'imposta deve essere unico"
-
-10.0.1.2.14 (2024-12-30)
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Function to print central journal with orientation / Funzioni stampa libro giornale con orientamento
-* [QUA] Test coverage 77% (99: 23+76) [0 TestPoints] - quality rating 47 (target 100)
 
 
 
@@ -218,7 +219,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-12-26
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status

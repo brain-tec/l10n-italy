@@ -1,5 +1,5 @@
 =================================================================
-|icon| Fiscal payment term/l10n_it_fiscal_payment_term 10.0.1.0.1
+|icon| Fiscal payment term/l10n_it_fiscal_payment_term 10.0.1.0.2
 =================================================================
 
 **Electronic & Fiscal invoices payment**
@@ -122,6 +122,11 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.0.2 (2026-12-27)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Minimum version of l10n_it_ade is checked / Controllo versione minima di l10n_it_ade
+
 10.0.1.0.1 (2021-07-31)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -144,7 +149,7 @@ Authors | Autori
 * `Associazione Odoo Italia <https://www.odoo-italia.org>`__
 * `Odoo Community Association (OCA) <https://odoo-community.org>`__
 * `Agile Business Group sagl <https://www.agilebg.com>`__
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -182,7 +187,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2024-06-06
+Last Update / Ultimo aggiornamento: 2026-12-27
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status
