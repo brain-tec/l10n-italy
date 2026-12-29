@@ -1,6 +1,6 @@
-===========================================================================================
-|icon| Italian Localisation - Natura delle aliquote IVA/l10n_it_account_tax_kind 10.0.1.9.9
-===========================================================================================
+============================================================================================
+|icon| Italian Localisation - Natura delle aliquote IVA/l10n_it_account_tax_kind 10.0.1.9.10
+============================================================================================
 
 .. |icon| image:: https://raw.githubusercontent.com/zeroincombenze/l10n-italy/10.0/l10n_it_account_tax_kind/static/description/icon.png
 
@@ -117,6 +117,12 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+10.0.1.9.10 (2026-12-29)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [QUA] Test coverage 71% (48: 14+34) [0 TestPoints] - quality rating 41 (target 100)
+* [FIX] Menu under Accounting configuration, no more linked to l10n_it_account menu / Menu nella configurazione Contabilità, non più legato al menu di l10n_it_account
+
 10.0.1.9.9 (2026-12-27)
 ~~~~~~~~~~~~~~~~~~~~~~~
 * [QUA] Test coverage 71% (48: 14+34) [0 TestPoints] - quality rating 41 (target 100)
@@ -174,7 +180,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of l10n-italy project.
 
-Last Update / Ultimo aggiornamento: 2026-12-27
+Last Update / Ultimo aggiornamento: 2026-12-29
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status
